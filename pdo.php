@@ -1,17 +1,21 @@
 <?php
-
-$servername = "localhost";
-$username   = "postgres";
-$password   = "123";
-$port       = "5432";
-$dbname     = "login";
+$host = "localhost";
+$dbname = "login";
+$username = "postgres"; // Default Postgres user is usually 'postgres'
+$password = "123"; // Replace with your actual password
+$port = "5432"; // Default PostgreSQL port is 5432
 
 try {
-    $conn = new PDO("pgsql:host=$servername;port=$port;dbname=$dbname", $username, $password);
-    $conn->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
-    $conn->setAttribute(PDO::ATTR_DEFAULT_FETCH_MODE, PDO::FETCH_ASSOC);
+    // Note the change to 'pgsql:'
+    $dsn = "pgsql:host=$host;port=$port;dbname=$dbname";
+    $pdo = new PDO($dsn, $username, $password);
+
+    $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+    
+    // Optional: Keep this for debugging, but remove for production
+    // echo "Connected to PostgreSQL successfully!";
+
 } catch (PDOException $e) {
-    // Log error server-side only — never expose details to the user
-    error_log("DB connection failed: " . $e->getMessage());
-    die("A database error occurred. Please try again later.");
+    die("Connection failed: " . $e->getMessage());
 }
+?>
